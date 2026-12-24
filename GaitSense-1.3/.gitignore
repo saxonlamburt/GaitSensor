@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.key
+*.crt
+*.pem
+*.keystore
+*.jks
+*.csv
+/test.html
+/*-*.png
