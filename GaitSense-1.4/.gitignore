@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.key
+*.crt
+*.pem
+*.keystore
+*.jks
+*.csv
+/test.html
+/*-*.png
+!home-390.png
+!phone-390.png
+!wide-390.png

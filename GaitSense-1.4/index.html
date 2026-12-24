@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; frame-src 'none'">
+<title>GaitSense 1.4</title>
+<style>/*style.css*/</style>
+</head>
+<body>
+<main>
+<header class="row">
+  <div class="brand"><span data-icon="pulse"></span>GaitSense<small>1.4</small></div>
+  <span id="live">连接中</span>
+</header>
+<p id="warning" role="alert"></p>
+<button id="courseNote" hidden></button>
+<div id="page0">
+  <div id="place" class="segments" role="group" aria-label="手机放置位置">
+    <button id="loc1"><span data-icon="phone"></span>手持</button>
+    <button id="loc0"><span data-icon="pocket"></span>裤兜</button>
+    <button id="loc2"><span data-icon="arm"></span>臂包</button>
+  </div>
+  <section class="hero">
+    <div class="row"><h2 id="activity"><i></i><b id="state">等待采样</b></h2>
+      <button class="plain" id="guard"><span data-icon="shield"></span><span id="mode">防误计</span><span data-icon="right"></span></button>
+    </div>
+    <div class="stats">
+      <div><label>本次步数</label><div><strong id="steps">0</strong><small>步</small></div></div>
+      <div><label>实时步频</label><div><strong id="rate">0</strong><small>步/分</small></div></div>
+    </div>
+    <div class="row foot"><span id="hint">等待传感器</span><span class="clock"><span data-icon="clock"></span><span id="total">00:00</span></span></div>
+  </section>
+  <section class="signal" id="signal">
+    <div class="row"><h2>角速度<small id="angular">rad/s</small></h2>
+      <div class="tools"><button id="scale" aria-label="切换量程">自动</button><button id="freeze" aria-label="暂停波形"><span data-icon="pause"></span></button><button id="enlarge" aria-label="放大图表"></button></div>
+    </div>
+    <div class="views" role="group" aria-label="图表视图">
+      <button id="view0">3D 趋势</button><button id="view1">手机转动</button><button id="view2">平面波形</button>
+    </div>
+    <div id="frame"><canvas id="chart" aria-label="过去四秒的三轴角速度波形"></canvas><span id="paused" hidden>已暂停显示</span></div>
+    <div class="row" id="chartBar"><button class="plain" id="explain"><span data-icon="info"></span><span id="interpret"></span></button><button class="plain" id="center"><span data-icon="reset"></span>复位</button></div>
+    <div id="axes"></div>
+    <div class="row notes"><small id="intens">等待采样</small><small id="windowText">最近 4 秒</small></div>
+  </section>
+  <section id="coach">
+    <div class="row"><h2><span data-icon="bell"></span>步态提醒</h2><button class="plain" id="cueSetting"><span id="cueMode"></span><span data-icon="down"></span></button></div>
+    <button id="cue" aria-live="polite"><span><b id="cueTitle"></b><small id="cueText"></small></span><span data-icon="right"></span></button>
+  </section>
+  <div class="quick"><button id="quickData"><span data-icon="test"></span>计步自测</button><button id="quickRec"><span data-icon="dot"></span><span id="quickLabel">录制数据</span></button></div>
+</div>
+<div id="page1" hidden>
+  <div class="row heading"><h1>步态训练</h1><button class="plain" id="guide"><span data-icon="info"></span>训练须知</button></div>
+  <p class="safety">先看要领，再放好手机练习。请选择平坦、无障碍的场地，疼痛、头晕或不稳时立即停止。</p>
+  <section class="lesson">
+    <div class="row"><div class="tag" id="lessonNo"></div><span id="doneCount"></span></div>
+    <div id="progress"></div>
+    <div class="exercise"><h1 id="lessonName"></h1><div class="metric" id="duration"></div></div>
+    <p id="goal"></p>
+    <div id="player">
+      <div class="scene"><canvas id="movie" width="720" height="488" role="img" aria-label="动作示范"></canvas><span id="viewName"></span></div>
+      <div class="row controls">
+        <button id="motionToggle" aria-label="暂停示范"></button>
+        <b id="motionCue"></b>
+        <button id="motionSpeed" aria-label="切换演示速度">1×</button>
+        <button id="replay" aria-label="重播示范"><span data-icon="reset"></span></button>
+      </div>
+      <input type="range" id="seek" aria-label="拖动查看动作" min="0" max="1000" value="0">
+    </div>
+    <ol id="tips"></ol>
+    <div id="focus"></div>
+    <button id="play" class="primary"></button>
+    <div class="row"><button class="plain" id="prev">上一个</button><button class="plain" id="restart">重新练习</button><button class="plain" id="next">下一个</button></div>
+  </section>
+  <div class="row heading"><h2>本轮练习</h2><button class="plain" id="clearCourse">新一轮</button></div>
+  <section id="playlist"></section>
+  <p class="fine">可以分次完成，按自身感受休息。次数练习由你确认完成，手机无法判断动作质量。仅在本机保留练习进度。</p>
+</div>
+<div id="page2" hidden>
+  <div class="row heading"><h1>本次数据</h1><button id="reset" class="plain"><span data-icon="reset"></span>重置</button></div>
+  <section>
+    <div class="row"><h2>活动时长</h2><span id="session"></span></div>
+    <div id="bar"></div><div id="times"></div>
+    <p class="fine">按手机信号估计。拿起、晃动及待确认的动作可能计入“其他移动”。</p>
+  </section>
+  <section>
+    <div class="row"><h2>传感器录制</h2><small>CSV</small></div>
+    <div class="pairs"><div><label>录制时长</label><b id="recTime">00:00</b></div><div><label>采样条数</label><b id="samples">0</b></div></div>
+    <button id="record" class="primary"></button>
+    <p id="message" class="fine" aria-live="polite">仅前台采集，最多 30,000 条。离开应用前请先导出。</p>
+    <button id="discard" class="danger" hidden>放弃待保存数据</button>
+  </section>
+  <section>
+    <div class="row"><h2>计步自测</h2><small id="profile"></small></div>
+    <p class="fine">自测单独计数，不影响本次统计。测试前停止录制。</p>
+    <div class="quick"><button id="stillTest">静止与拿起 · 15 秒</button><button id="walkTest">手数 20 步</button></div>
+  </section>
+  <button id="about" class="plain block">了解计步方法与训练依据 <span data-icon="right"></span></button>
+</div>
+</main>
+<nav aria-label="页面"><div>
+  <button id="tab0"><span data-icon="activity"></span>监测</button>
+  <button id="tab1"><span data-icon="walk"></span>训练</button>
+  <button id="tab2"><span data-icon="chart"></span>数据<i id="recDot" hidden></i></button>
+</div></nav>
+<div id="shade" hidden>
+  <article id="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="row"><h1 id="sheetTitle"></h1><button id="close" aria-label="关闭"><span data-icon="close"></span></button></div>
+    <div id="sheet"></div>
+  </article>
+</div>
+<div id="toast" role="status" hidden></div>
+<script>/*engine.js*/</script>
+<script>/*training.js*/</script>
+<script>/*coach.js*/</script>
+<script>/*icons.js*/</script>
+<script>/*spatial.js*/</script>
+<script>/*ui.js*/</script>
+</body>
+</html>
